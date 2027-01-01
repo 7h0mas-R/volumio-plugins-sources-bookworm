@@ -1,13 +1,13 @@
 {
   "page": {
-    "label": "TRANSLATE.ROTARYENCODER2.CONFIG"
+    "label": "TRANSLATE.CONFIG"
   },
   "sections": [
 	{
 		"id": "encoder0",
 		"element": "section",
-		"label": "TRANSLATE.ROTARYENCODER2.ENCODER0",
-		"description": "TRANSLATE.ROTARYENCODER2.D_ENCODER0",
+		"label": "TRANSLATE.ENCODER0",
+		"description": "TRANSLATE.D_ENCODER0",
 		"icon": "fa-circle-notch",
 		"onSave": {
 			"type": "controller",
@@ -15,7 +15,7 @@
 			"method": "updateEncoder"
 		},
 		"saveButton": {
-			"label": "TRANSLATE.ROTARYENCODER2.SAVE",
+			"label": "TRANSLATE.SAVE",
 			"data": [
 				"enabled0",
 				"rotaryType0",
@@ -46,16 +46,16 @@
 			{
 				"id": "enabled0",
 				"element": "switch",
-				"label": "TRANSLATE.ROTARYENCODER2.ENABLE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_ENABLE",
+				"label": "TRANSLATE.ENABLE",
+				"doc": "TRANSLATE.D_ENABLE",
 				"value": false
 			},
 			{
 				"id": "rotaryType0",
 				"element": "select",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.ROTARYTYPE",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_ROTARYTYPE",
+				"label": "TRANSLATE.ROTARYTYPE",
+					"doc": "TRANSLATE.D_ROTARYTYPE",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -81,8 +81,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled0", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINA",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINA",
+			  "label": "TRANSLATE.PINA",
+			  "doc": "TRANSLATE.D_PINA",
 			  "value": ""
 			},
 			{
@@ -90,16 +90,16 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled0", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINB",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINB",
+			  "label": "TRANSLATE.PINB",
+			  "doc": "TRANSLATE.D_PINB",
 			  "value": ""
 			},
 			{
 				"id": "dialAction0",
 				"element": "select",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DIALACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DIALACTION",
+				"label": "TRANSLATE.DIALACTION",
+					"doc": "TRANSLATE.D_DIALACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -108,19 +108,19 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.VOLUME"
+					"label": "TRANSLATE.VOLUME"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.SKIP"
+					"label": "TRANSLATE.SKIP"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.SEEK"
+					"label": "TRANSLATE.SEEK"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				}
 				]        
 			},
@@ -129,8 +129,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction0", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+			  "label": "TRANSLATE.SOCKCMDCCW",
+			  "doc": "TRANSLATE.D_SOCKCMD",
 			  "value": ""
 			},
 			{
@@ -138,8 +138,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction0", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKDATACCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+			  "label": "TRANSLATE.SOCKDATACCW",
+			  "doc": "TRANSLATE.D_SOCKDATA",
 			  "value": ""
 			},
 			{
@@ -147,8 +147,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction0", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMDCW",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			  },
 			  {
@@ -156,8 +156,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction0", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATACW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATACW",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			  },
 			  {
@@ -165,8 +165,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled0", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINPUSH",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSH",
+			  "label": "TRANSLATE.PINPUSH",
+			  "doc": "TRANSLATE.D_PINPUSH",
 			  "value": ""
 			},
 			{
@@ -174,24 +174,24 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDEBOUNCE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEBOUNCE",
+				"label": "TRANSLATE.PINPUSHDEBOUNCE",
+				"doc": "TRANSLATE.D_PINPUSHDEBOUNCE",
 				"value": ""
 			},
 			{
 				"id": "pushState0",
 				"element": "switch",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHSTATE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHSTATE",
+				"label": "TRANSLATE.PUSHSTATE",
+				"doc": "TRANSLATE.D_PUSHSTATE",
 				"value": false
 			},
 			{
 				"id": "pushAction0",
 				"element": "select",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHACTION",
+				"label": "TRANSLATE.PUSHACTION",
+					"doc": "TRANSLATE.D_PUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -200,59 +200,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -261,8 +261,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -270,16 +270,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
 				"id": "longPushAction0",
 				"element": "select",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.LONGPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_LONGPUSHACTION",
+				"label": "TRANSLATE.LONGPUSHACTION",
+					"doc": "TRANSLATE.D_LONGPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -288,59 +288,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -349,8 +349,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -358,8 +358,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -367,16 +367,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEDELAY",
+				"label": "TRANSLATE.PINPUSHDELAY",
+				"doc": "TRANSLATE.D_PINPUSHDEDELAY",
 				"value": ""
 			},
 			{
 				"id": "doublePushAction0",
 				"element": "select",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DOUBLEPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DOUBLEPUSHACTION",
+				"label": "TRANSLATE.DOUBLEPUSHACTION",
+					"doc": "TRANSLATE.D_DOUBLEPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -385,59 +385,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -446,8 +446,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -455,8 +455,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction0", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -464,8 +464,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled0", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINDOUBLEPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINDOUBLEPUSHDEDELAY",
+				"label": "TRANSLATE.PINDOUBLEPUSHDELAY",
+				"doc": "TRANSLATE.D_PINDOUBLEPUSHDEDELAY",
 				"value": ""
 			}
 		  ]
@@ -473,8 +473,8 @@
 		{
 		"id": "encoder1",
 		"element": "section",
-		"label": "TRANSLATE.ROTARYENCODER2.ENCODER1",
-		"description": "TRANSLATE.ROTARYENCODER2.D_ENCODER1",
+		"label": "TRANSLATE.ENCODER1",
+		"description": "TRANSLATE.D_ENCODER1",
 		"icon": "fa-circle-notch",
 		"onSave": {
 			"type": "controller",
@@ -482,7 +482,7 @@
 			"method": "updateEncoder"
 		},
 		"saveButton": {
-			"label": "TRANSLATE.ROTARYENCODER2.SAVE",
+			"label": "TRANSLATE.SAVE",
 			"data": [
 				"enabled1",
 				"rotaryType1",
@@ -513,16 +513,16 @@
 			{
 				"id": "enabled1",
 				"element": "switch",
-				"label": "TRANSLATE.ROTARYENCODER2.ENABLE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_ENABLE",
+				"label": "TRANSLATE.ENABLE",
+				"doc": "TRANSLATE.D_ENABLE",
 				"value": false
 			},
 			{
 				"id": "rotaryType1",
 				"element": "select",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.ROTARYTYPE",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_ROTARYTYPE",
+				"label": "TRANSLATE.ROTARYTYPE",
+					"doc": "TRANSLATE.D_ROTARYTYPE",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -548,8 +548,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled1", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINA",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINA",
+			  "label": "TRANSLATE.PINA",
+			  "doc": "TRANSLATE.D_PINA",
 			  "value": ""
 			},
 			{
@@ -557,16 +557,16 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled1", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINB",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINB",
+			  "label": "TRANSLATE.PINB",
+			  "doc": "TRANSLATE.D_PINB",
 			  "value": ""
 			},
 			{
 				"id": "dialAction1",
 				"element": "select",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DIALACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DIALACTION",
+				"label": "TRANSLATE.DIALACTION",
+					"doc": "TRANSLATE.D_DIALACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -575,19 +575,19 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.VOLUME"
+					"label": "TRANSLATE.VOLUME"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.SKIP"
+					"label": "TRANSLATE.SKIP"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.SEEK"
+					"label": "TRANSLATE.SEEK"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				}
 				]        
 			},
@@ -596,8 +596,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction1", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+			  "label": "TRANSLATE.SOCKCMDCCW",
+			  "doc": "TRANSLATE.D_SOCKCMD",
 			  "value": ""
 			},
 			{
@@ -605,8 +605,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction1", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKDATACCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+			  "label": "TRANSLATE.SOCKDATACCW",
+			  "doc": "TRANSLATE.D_SOCKDATA",
 			  "value": ""
 			},
 			{
@@ -614,8 +614,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction1", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMDCW",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			  },
 			  {
@@ -623,8 +623,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction1", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATACW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATACW",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			  },
 			{
@@ -632,8 +632,8 @@
 			"type":"text",
 			"element": "input",
 			"visibleIf": {"field": "enabled1", "value": true},
-			"label": "TRANSLATE.ROTARYENCODER2.PINPUSH",
-			"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSH",
+			"label": "TRANSLATE.PINPUSH",
+			"doc": "TRANSLATE.D_PINPUSH",
 			"value": ""
 			},
 			{
@@ -641,24 +641,24 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDEBOUNCE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEBOUNCE",
+				"label": "TRANSLATE.PINPUSHDEBOUNCE",
+				"doc": "TRANSLATE.D_PINPUSHDEBOUNCE",
 				"value": ""
 			},
 			{
 				"id": "pushState1",
 				"element": "switch",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHSTATE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHSTATE",
+				"label": "TRANSLATE.PUSHSTATE",
+				"doc": "TRANSLATE.D_PUSHSTATE",
 				"value": false
 			},
 			{
 				"id": "pushAction1",
 				"element": "select",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHACTION",
+				"label": "TRANSLATE.PUSHACTION",
+					"doc": "TRANSLATE.D_PUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -667,59 +667,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -728,8 +728,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -737,16 +737,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
 				"id": "longPushAction1",
 				"element": "select",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.LONGPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_LONGPUSHACTION",
+				"label": "TRANSLATE.LONGPUSHACTION",
+					"doc": "TRANSLATE.D_LONGPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -755,59 +755,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -816,8 +816,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -825,8 +825,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -834,16 +834,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEDELAY",
+				"label": "TRANSLATE.PINPUSHDELAY",
+				"doc": "TRANSLATE.D_PINPUSHDEDELAY",
 				"value": ""
 			},
 			{
 				"id": "doublePushAction1",
 				"element": "select",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DOUBLEPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DOUBLEPUSHACTION",
+				"label": "TRANSLATE.DOUBLEPUSHACTION",
+					"doc": "TRANSLATE.D_DOUBLEPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -852,59 +852,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -913,8 +913,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -922,8 +922,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction1", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -931,8 +931,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled1", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINDOUBLEPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINDOUBLEPUSHDEDELAY",
+				"label": "TRANSLATE.PINDOUBLEPUSHDELAY",
+				"doc": "TRANSLATE.D_PINDOUBLEPUSHDEDELAY",
 				"value": ""
 			}
 		]
@@ -940,8 +940,8 @@
 	{
 		"id": "encoder2",
 		"element": "section",
-		"label": "TRANSLATE.ROTARYENCODER2.ENCODER2",
-		"description": "TRANSLATE.ROTARYENCODER2.D_ENCODER2",
+		"label": "TRANSLATE.ENCODER2",
+		"description": "TRANSLATE.D_ENCODER2",
 		"icon": "fa-circle-notch",
 		"onSave": {
 			"type": "controller",
@@ -949,7 +949,7 @@
 			"method": "updateEncoder"
 		},
 		"saveButton": {
-			"label": "TRANSLATE.ROTARYENCODER2.SAVE",
+			"label": "TRANSLATE.SAVE",
 			"data": [
 				"enabled2",
 				"rotaryType2",
@@ -980,16 +980,16 @@
 			{
 				"id": "enabled2",
 				"element": "switch",
-				"label": "TRANSLATE.ROTARYENCODER2.ENABLE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_ENABLE",
+				"label": "TRANSLATE.ENABLE",
+				"doc": "TRANSLATE.D_ENABLE",
 				"value": false
 			},
 			{
 				"id": "rotaryType2",
 				"element": "select",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.ROTARYTYPE",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_ROTARYTYPE",
+				"label": "TRANSLATE.ROTARYTYPE",
+					"doc": "TRANSLATE.D_ROTARYTYPE",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -1015,8 +1015,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled2", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINA",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINA",
+			  "label": "TRANSLATE.PINA",
+			  "doc": "TRANSLATE.D_PINA",
 			  "value": ""
 			},
 			{
@@ -1024,16 +1024,16 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled2", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINB",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINB",
+			  "label": "TRANSLATE.PINB",
+			  "doc": "TRANSLATE.D_PINB",
 			  "value": ""
 			},
 			{
 				"id": "dialAction2",
 				"element": "select",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DIALACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DIALACTION",
+				"label": "TRANSLATE.DIALACTION",
+					"doc": "TRANSLATE.D_DIALACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -1042,19 +1042,19 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.VOLUME"
+					"label": "TRANSLATE.VOLUME"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.SKIP"
+					"label": "TRANSLATE.SKIP"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.SEEK"
+					"label": "TRANSLATE.SEEK"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				}
 				]        
 			},
@@ -1063,8 +1063,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction2", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+			  "label": "TRANSLATE.SOCKCMDCCW",
+			  "doc": "TRANSLATE.D_SOCKCMD",
 			  "value": ""
 			},
 			{
@@ -1072,8 +1072,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "dialAction2", "value": 4},
-			  "label": "TRANSLATE.ROTARYENCODER2.SOCKDATACCW",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+			  "label": "TRANSLATE.SOCKDATACCW",
+			  "doc": "TRANSLATE.D_SOCKDATA",
 			  "value": ""
 			},
 			{
@@ -1081,8 +1081,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction2", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMDCW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMDCW",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			  },
 			  {
@@ -1090,8 +1090,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "dialAction2", "value": 4},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATACW",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATACW",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			  },
 			{
@@ -1099,8 +1099,8 @@
 			  "type":"text",
 			  "element": "input",
 			  "visibleIf": {"field": "enabled2", "value": true},
-			  "label": "TRANSLATE.ROTARYENCODER2.PINPUSH",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSH",
+			  "label": "TRANSLATE.PINPUSH",
+			  "doc": "TRANSLATE.D_PINPUSH",
 			  "value": ""
 			},
 			{
@@ -1108,24 +1108,24 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDEBOUNCE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEBOUNCE",
+				"label": "TRANSLATE.PINPUSHDEBOUNCE",
+				"doc": "TRANSLATE.D_PINPUSHDEBOUNCE",
 				"value": ""
 			},
 			{
 				"id": "pushState2",
 				"element": "switch",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHSTATE",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHSTATE",
+				"label": "TRANSLATE.PUSHSTATE",
+				"doc": "TRANSLATE.D_PUSHSTATE",
 				"value": false
 			},
 			{
 				"id": "pushAction2",
 				"element": "select",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_PUSHACTION",
+				"label": "TRANSLATE.PUSHACTION",
+					"doc": "TRANSLATE.D_PUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -1134,59 +1134,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -1195,8 +1195,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -1204,16 +1204,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "pushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
 				"id": "longPushAction2",
 				"element": "select",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.LONGPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_LONGPUSHACTION",
+				"label": "TRANSLATE.LONGPUSHACTION",
+					"doc": "TRANSLATE.D_LONGPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -1222,59 +1222,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -1283,8 +1283,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -1292,8 +1292,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "longPushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -1301,16 +1301,16 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINPUSHDEDELAY",
+				"label": "TRANSLATE.PINPUSHDELAY",
+				"doc": "TRANSLATE.D_PINPUSHDEDELAY",
 				"value": ""
 			},
 			{
 				"id": "doublePushAction2",
 				"element": "select",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.DOUBLEPUSHACTION",
-					"doc": "TRANSLATE.ROTARYENCODER2.D_DOUBLEPUSHACTION",
+				"label": "TRANSLATE.DOUBLEPUSHACTION",
+					"doc": "TRANSLATE.D_DOUBLEPUSHACTION",
 				"value": {"value": 0 ,"label": "..."},
 				"options": [
 				{
@@ -1319,59 +1319,59 @@
 				},
 				{
 					"value": 1,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAY"
+					"label": "TRANSLATE.PLAY"
 				},
 				{
 					"value": 2,
-					"label": "TRANSLATE.ROTARYENCODER2.PAUSE"
+					"label": "TRANSLATE.PAUSE"
 				},
 				{
 					"value": 3,
-					"label": "TRANSLATE.ROTARYENCODER2.PLAYPAUSE"
+					"label": "TRANSLATE.PLAYPAUSE"
 				},
 				{
 					"value": 4,
-					"label": "TRANSLATE.ROTARYENCODER2.STOP"
+					"label": "TRANSLATE.STOP"
 				},
 				{
 					"value": 5,
-					"label": "TRANSLATE.ROTARYENCODER2.REPEAT"
+					"label": "TRANSLATE.REPEAT"
 				},
 				{
 					"value": 6,
-					"label": "TRANSLATE.ROTARYENCODER2.RANDOM"
+					"label": "TRANSLATE.RANDOM"
 				},
 				{
 					"value": 7,
-					"label": "TRANSLATE.ROTARYENCODER2.CLEARQUEUE"
+					"label": "TRANSLATE.CLEARQUEUE"
 				},
 				{
 					"value": 8,
-					"label": "TRANSLATE.ROTARYENCODER2.MUTE"
+					"label": "TRANSLATE.MUTE"
 				},
 				{
 					"value": 9,
-					"label": "TRANSLATE.ROTARYENCODER2.UNMUTE"
+					"label": "TRANSLATE.UNMUTE"
 				},
 				{
 					"value": 10,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEMUTE"
+					"label": "TRANSLATE.TOGGLEMUTE"
 				},
 				{
 					"value": 11,
-					"label": "TRANSLATE.ROTARYENCODER2.SHUTDOWN"
+					"label": "TRANSLATE.SHUTDOWN"
 				},
 				{
 					"value": 12,
-					"label": "TRANSLATE.ROTARYENCODER2.REBOOT"
+					"label": "TRANSLATE.REBOOT"
 				},
 				{
 					"value": 13,
-					"label": "TRANSLATE.ROTARYENCODER2.EMIT"
+					"label": "TRANSLATE.EMIT"
 				},
 				{
 					"value": 14,
-					"label": "TRANSLATE.ROTARYENCODER2.TOGGLEFUSION"
+					"label": "TRANSLATE.TOGGLEFUSION"
 				}
 				]        
 			},	
@@ -1380,8 +1380,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKCMD",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKCMD",
+				"label": "TRANSLATE.SOCKCMD",
+				"doc": "TRANSLATE.D_SOCKCMD",
 				"value": ""
 			},
 			{
@@ -1389,8 +1389,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "doublePushAction2", "value": 13},
-				"label": "TRANSLATE.ROTARYENCODER2.SOCKDATA",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_SOCKDATA",
+				"label": "TRANSLATE.SOCKDATA",
+				"doc": "TRANSLATE.D_SOCKDATA",
 				"value": ""
 			},
 			{
@@ -1398,8 +1398,8 @@
 				"type":"text",
 				"element": "input",
 				"visibleIf": {"field": "enabled2", "value": true},
-				"label": "TRANSLATE.ROTARYENCODER2.PINDOUBLEPUSHDELAY",
-				"doc": "TRANSLATE.ROTARYENCODER2.D_PINDOUBLEPUSHDEDELAY",
+				"label": "TRANSLATE.PINDOUBLEPUSHDELAY",
+				"doc": "TRANSLATE.D_PINDOUBLEPUSHDEDELAY",
 				"value": ""
 			}
 		]
@@ -1407,8 +1407,8 @@
   {
 		"id": "debug_settings",
 		"element": "section",
-		"label": "TRANSLATE.ROTARYENCODER2.SET_DEBUG",
-		"description": "TRANSLATE.ROTARYENCODER2.D_SET_DEBUG",
+		"label": "TRANSLATE.SET_DEBUG",
+		"description": "TRANSLATE.D_SET_DEBUG",
 		"icon": "fa-bug",
 		"onSave": {
 			"type": "controller",
@@ -1416,7 +1416,7 @@
 			"method": "updateDebugSettings"
 		},
 		"saveButton": {
-			"label": "TRANSLATE.ROTARYENCODER2.SAVE",
+			"label": "TRANSLATE.SAVE",
 			"data": [
         "logging","loggingJSON"
 			]
@@ -1425,15 +1425,15 @@
 			{
 			  "id":"logging",
 			  "element":"switch",
-			  "label": "TRANSLATE.ROTARYENCODER2.LOGGING",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_LOGGING",
+			  "label": "TRANSLATE.LOGGING",
+			  "doc": "TRANSLATE.D_LOGGING",
 			  "value": false
 			},
 			{
 			  "id":"loggingJSON",
 			  "element":"switch",
-			  "label": "TRANSLATE.ROTARYENCODER2.LOGGINGJSON",
-			  "doc": "TRANSLATE.ROTARYENCODER2.D_LOGGINGJSON",
+			  "label": "TRANSLATE.LOGGINGJSON",
+			  "doc": "TRANSLATE.D_LOGGINGJSON",
 			  "value": false
 			}
     ]

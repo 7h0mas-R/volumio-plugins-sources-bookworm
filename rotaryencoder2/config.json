@@ -277,10 +277,10 @@
     },
     "logging": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "loggingJSON": {
       "type": "boolean",
-      "value": false
+      "value": true
     }
 }

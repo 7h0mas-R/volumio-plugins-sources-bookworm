@@ -1,0 +1,14 @@
+{
+  "id": "rotaryencoder2",
+  "version": "3.0.0",
+  "type": "system_hardware",
+  "function": "rotary-encoder",
+  "title": "Rotary Encoder II",
+  "description": "Rotary Encoder controls using the Linux Kernel driver for Rotaries.",
+  "icon": "fa-circle-o-notch",
+  "engines": { "volumio": ">=4.0.0 <5.0.0", "api": "1" },
+  "arch": ["armhf"],
+  "permissions": ["ui:toast"],
+  "license": "ISC",
+  "changelog": "Adapt to new Volumio plugin SDK"
+}

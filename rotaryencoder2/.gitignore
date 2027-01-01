@@ -1,0 +1,5 @@
+node_modules/
+dist-plugin/
+AGENTS.md
+CLAUDE.md
+VOLUMIO_API.md
