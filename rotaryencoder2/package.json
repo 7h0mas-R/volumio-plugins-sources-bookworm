@@ -5,7 +5,7 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node_modules/.bin/jest --runInBand --watchAll=false --verbose ."
   },
   "author": "7h0mas-R, Just a Nerd",
   "license": "MIT",
@@ -32,6 +32,7 @@
     "socket.io-client": "1.7.4"
   },
   "devDependencies": {
-    "v-conf": "^1.4.3"
+    "v-conf": "^1.4.3",
+    "jest":"^30.5.2"
   }
 }

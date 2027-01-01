@@ -100,7 +100,6 @@ module.exports = class rotaryencoder2 {
     var self = this;
   	var defer=libQ.defer();
     this.strings = this.loadStrings();
-    this.logger.info(`hello_volumio: ${this.config.get('greeting')}`);
 
     self.debugLogging = (self.config.get('logging')==true);
     self.JSONLogging = (self.config.get('loggingJSON')==true);
