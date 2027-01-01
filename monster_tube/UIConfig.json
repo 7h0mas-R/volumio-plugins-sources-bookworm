@@ -1,0 +1,168 @@
+{
+  "page": {
+    "label": "TRANSLATE.PLUGIN_NAME"
+  },
+  "sections": [
+    {
+      "id": "section_settings",
+      "element": "section",
+      "label": "TRANSLATE.SETTINGS",
+      "icon": "fa-youtube-play",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/monster_tube",
+        "method": "saveSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "max_results",
+          "yt_quality",
+          "ia_enabled",
+          "ia_quality",
+          "ia_buffer"
+        ]
+      },
+      "content": [
+        {
+          "id": "max_results",
+          "type": "number",
+          "element": "input",
+          "label": "TRANSLATE.MAX_RESULTS",
+          "doc": "TRANSLATE.MAX_RESULTS_DOC",
+          "value": 20
+        },
+        {
+          "id": "yt_quality",
+          "element": "select",
+          "label": "TRANSLATE.YT_QUALITY",
+          "doc": "TRANSLATE.YT_QUALITY_DOC",
+          "value": {
+            "value": "aac",
+            "label": "TRANSLATE.YT_AAC"
+          },
+          "options": [
+            {
+              "value": "aac",
+              "label": "TRANSLATE.YT_AAC"
+            },
+            {
+              "value": "opus",
+              "label": "TRANSLATE.YT_OPUS"
+            }
+          ]
+        },
+        {
+          "id": "ia_enabled",
+          "element": "switch",
+          "label": "TRANSLATE.IA_ENABLED",
+          "doc": "TRANSLATE.IA_ENABLED_DOC",
+          "value": true
+        },
+        {
+          "id": "ia_quality",
+          "element": "select",
+          "label": "TRANSLATE.IA_QUALITY",
+          "doc": "TRANSLATE.IA_QUALITY_DOC",
+          "value": {
+            "value": "flac",
+            "label": "TRANSLATE.IA_FLAC"
+          },
+          "options": [
+            {
+              "value": "flac",
+              "label": "TRANSLATE.IA_FLAC"
+            },
+            {
+              "value": "mp3",
+              "label": "TRANSLATE.IA_MP3"
+            }
+          ],
+          "visibleIf": {
+            "field": "ia_enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "ia_buffer",
+          "element": "switch",
+          "label": "TRANSLATE.IA_BUFFER",
+          "doc": "TRANSLATE.IA_BUFFER_DOC",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "section_ytdlp",
+      "element": "section",
+      "label": "TRANSLATE.YTDLP_SECTION",
+      "icon": "fa-refresh",
+      "description": "",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/monster_tube",
+        "method": "saveUpdateSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "ytdlp_auto_update"
+        ]
+      },
+      "content": [
+        {
+          "id": "ytdlp_auto_update",
+          "element": "switch",
+          "label": "TRANSLATE.YTDLP_AUTO",
+          "doc": "TRANSLATE.YTDLP_AUTO_DOC",
+          "value": true
+        },
+        {
+          "id": "ytdlp_update_now",
+          "element": "button",
+          "label": "TRANSLATE.YTDLP_NOW",
+          "doc": "TRANSLATE.YTDLP_NOW_DOC",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "music_service/monster_tube",
+            "method": "updateYtdlpNow",
+            "data": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_cookies",
+      "element": "section",
+      "label": "TRANSLATE.COOKIES_SECTION",
+      "icon": "fa-key",
+      "description": "",
+      "content": [
+        {
+          "id": "cookies_import",
+          "element": "button",
+          "label": "TRANSLATE.COOKIES_IMPORT",
+          "doc": "TRANSLATE.COOKIES_IMPORT_DOC",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "music_service/monster_tube",
+            "method": "importCookies",
+            "data": []
+          }
+        },
+        {
+          "id": "cookies_remove",
+          "element": "button",
+          "label": "TRANSLATE.COOKIES_REMOVE",
+          "doc": "TRANSLATE.COOKIES_REMOVE_DOC",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "music_service/monster_tube",
+            "method": "removeCookies",
+            "data": []
+          }
+        }
+      ]
+    }
+  ]
+}

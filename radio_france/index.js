@@ -16,6 +16,15 @@ var Metadata = require('./metadata');
 // Set to true to enable debug logging
 var DEBUG = true;
 
+// v-conf is GPL-3.0: the plugin loads Volumio's copy rather than ship one. The tests use the devDependency.
+var VConf = (() => {
+    try {
+        return require('/volumio/node_modules/v-conf');
+    } catch {
+        return require('v-conf');
+    }
+})();
+
 var STATION_CATEGORIES = [
     {
         id: 'national',
@@ -37,22 +46,24 @@ var STATION_CATEGORIES = [
     }
 ];
 
-module.exports = ControllerRadioFrance;
+// Volumio creates one instance with `new` and calls the methods below.
+// Every method Volumio calls returns a kew promise (libQ): Volumio rejects
+// async functions and native Promises ("does not return adequate promise").
+module.exports = class RadioFrance {
+    constructor(context) {
+        var self = this;
+        self.context = context;
+        self.commandRouter = context.coreCommand;
+        self.logger = context.logger;
+        self.configManager = context.configManager;
+        self.serviceName = 'radio_france';
+        self.radioStations = [];
+        self.lastMetadata = '';
+        self.metadataTimer = null;
+        self.state = {};
+    }
 
-function ControllerRadioFrance(context) {
-    var self = this;
-    self.context = context;
-    self.commandRouter = context.coreCommand;
-    self.logger = context.logger;
-    self.configManager = context.configManager;
-    self.serviceName = 'radio_france';
-    self.radioStations = [];
-    self.lastMetadata = '';
-    self.metadataTimer = null;
-    self.state = {};
-}
-
-ControllerRadioFrance.prototype.onVolumioStart = function() {
+    onVolumioStart() {
     var self = this;
     self.configFile = self.commandRouter.pluginManager.getConfigurationFile(
         self.context,
@@ -61,9 +72,10 @@ ControllerRadioFrance.prototype.onVolumioStart = function() {
     self.getConf(self.configFile);
     self.logger.info('RadioFrance onVolumioStart');
     return libQ.resolve();
-};
+    }
 
-ControllerRadioFrance.prototype.getUIConfig = function () {
+
+    getUIConfig() {
     var defer = libQ.defer();
     var self = this;
     self.debugLog('RadioFrance getUIConfig() CALLED');
@@ -119,7 +131,8 @@ ControllerRadioFrance.prototype.getUIConfig = function () {
         defer.reject(err);
     });
     return defer.promise;
-};
+    }
+
 
 /*
  * Updates the plugin configuration.
@@ -127,7 +140,7 @@ ControllerRadioFrance.prototype.getUIConfig = function () {
  * Saves configuration values modified from
  * the Volumio plugin settings interface.
  */
-ControllerRadioFrance.prototype.updateConfig = function (data) {
+    updateConfig(data) {
     var self = this;
     self.getConf(self.configFile);
     if (data && data.apiDelay !== undefined) {
@@ -141,7 +154,8 @@ ControllerRadioFrance.prototype.updateConfig = function (data) {
         );
     }
     return libQ.resolve();
-};
+    }
+
 
 /*
  * Loads the plugin configuration file.
@@ -149,10 +163,11 @@ ControllerRadioFrance.prototype.updateConfig = function (data) {
  * Creates a v-conf instance and loads persistent
  * configuration values from disk.
  */
-ControllerRadioFrance.prototype.getConf = function (configFile) {
-    this.config = new (require('v-conf'))();
+    getConf(configFile) {
+    this.config = new VConf();
     this.config.loadFile(configFile);
-};
+    }
+
 
 /*
  * Writes a debug message to the Volumio log.
@@ -160,19 +175,21 @@ ControllerRadioFrance.prototype.getConf = function (configFile) {
  * Debug messages are only displayed when
  * the DEBUG flag is enabled.
  */
-ControllerRadioFrance.prototype.debugLog = function(message) {
+    debugLog(message) {
     if (DEBUG && this.logger) {
         this.logger.info('RadioFrance[DEBUG] ' + message);
     }
-};
+    }
+
 
 /*
  * Returns the list of configuration files
  * used by the plugin.
  */
-ControllerRadioFrance.prototype.getConfigurationFiles = function () {
+    getConfigurationFiles() {
     return ['config.json'];
-};
+    }
+
 
 /*
  * Starts the Radio France service.
@@ -180,7 +197,7 @@ ControllerRadioFrance.prototype.getConfigurationFiles = function () {
  * Loads resources, initializes MPD access,
  * loads translations and registers the browse source.
  */
-ControllerRadioFrance.prototype.onStart = function() {
+    onStart() {
     var self = this;
 
     self.mpdPlugin = self.commandRouter.pluginManager.getPlugin(
@@ -197,42 +214,46 @@ ControllerRadioFrance.prototype.onStart = function() {
     return self.addToBrowseSources().then(function() {
         self.logger.info('RadioFrance Started');
     });
-};
+    }
+
 
 /*
  * Stops the Radio France service.
  *
  * Stops metadata updates and releases timers.
  */
-ControllerRadioFrance.prototype.onStop = function() {
+    onStop() {
     var self = this;
     self.debugLog('RadioFrance onStop called');
     self.stopMetadataTimer();
     self.removeToBrowseSources();
     return libQ.resolve();
-};
+    }
+
 
 /*
  * Called before plugin removal.
  *
  * Removes the Radio France browse source registration.
  */
-ControllerRadioFrance.prototype.onRemove = function() {
+    onRemove() {
     var self = this;
     self.debugLog('RadioFrance onRemove called');
     self.stopMetadataTimer();
     self.removeToBrowseSources();
     return libQ.resolve();
-};
+    }
+
 
 /*
  * Restarts the Radio France service.
  *
  * Currently no additional restart action is required.
  */
-ControllerRadioFrance.prototype.onRestart = function() {
+    onRestart() {
     return libQ.resolve();
-};
+    }
+
 
 /*
  * Returns the station logo filename.
@@ -240,7 +261,7 @@ ControllerRadioFrance.prototype.onRestart = function() {
  * Uses a default logo when the requested image
  * is missing.
  */
-ControllerRadioFrance.prototype.getStationLogo = function(station) {
+    getStationLogo(station) {
     var defaultLogo = 'radio-france-logo.png';
     if (!station || !station.logo) {
         return defaultLogo;
@@ -251,12 +272,13 @@ ControllerRadioFrance.prototype.getStationLogo = function(station) {
     }
     this.logger.info('RadioFrance Missing logo ' + station.logo);
     return defaultLogo;
-};
+    }
+
 
 /*
  * Returns the Radio France brand for a station.
  */
-ControllerRadioFrance.prototype.getRadioType = function(station) {
+    getRadioType(station) {
     if (station && station.metadataType === 'ici') {
         return 'ICI';
     }
@@ -267,12 +289,13 @@ ControllerRadioFrance.prototype.getRadioType = function(station) {
         return 'Radio France';
     }
     return 'Radio-France';
-};
+    }
+
 
 /*
  * Registers Radio France as a Volumio browse source.
  */
-ControllerRadioFrance.prototype.addToBrowseSources = function() {
+    addToBrowseSources() {
     var self = this;
     try {
         self.commandRouter.volumioRemoveToBrowseSources(
@@ -299,9 +322,10 @@ ControllerRadioFrance.prototype.addToBrowseSources = function() {
         'RadioFrance Browse source added'
     );
     return libQ.resolve();
-};
+    }
 
-ControllerRadioFrance.prototype.removeToBrowseSources = function() {
+
+    removeToBrowseSources() {
     var self = this;
     try {
         self.commandRouter.volumioRemoveToBrowseSources(
@@ -317,7 +341,8 @@ ControllerRadioFrance.prototype.removeToBrowseSources = function() {
             e.message
         );
     }
-};
+    }
+
 
 /*
  * Handles browse requests from Volumio UI.
@@ -325,7 +350,7 @@ ControllerRadioFrance.prototype.removeToBrowseSources = function() {
  * Routes requests to the root categories, category stations,
  * or a specific station.
  */
-ControllerRadioFrance.prototype.handleBrowseUri = function(curUri) {
+    handleBrowseUri(curUri) {
     this.logger.info(
         'RadioFrance BROWSE CALL uri=' + curUri
     );
@@ -349,13 +374,14 @@ ControllerRadioFrance.prototype.handleBrowseUri = function(curUri) {
             }]
         }
     });
-};
+    }
+
 
 /*
  * Builds the browse item for one station.
  * Shared by the root list and search results.
  */
-ControllerRadioFrance.prototype.getStationItem = function(station) {
+    getStationItem(station) {
     return {
         service: this.serviceName,
         type: 'mywebradio',
@@ -368,12 +394,13 @@ ControllerRadioFrance.prototype.getStationItem = function(station) {
             '/albumart?sourceicon=music_service/radio_france/images/' +
             this.getStationLogo(station)
     };
-};
+    }
+
 
 /*
  * Builds the root navigation with the three station categories.
  */
-ControllerRadioFrance.prototype.getRootContent = function() {
+    getRootContent() {
     var self = this;
     var items = STATION_CATEGORIES.map(function(category) {
         var coverStation = self.radioStations.find(function(station) {
@@ -397,12 +424,13 @@ ControllerRadioFrance.prototype.getRootContent = function() {
             }]
         }
     });
-};
+    }
+
 
 /*
  * Builds the station list for one category.
  */
-ControllerRadioFrance.prototype.getCategoryContent = function(categoryId) {
+    getCategoryContent(categoryId) {
     var self = this;
     var category = STATION_CATEGORIES.find(function(item) {
         return item.id === categoryId;
@@ -436,9 +464,10 @@ ControllerRadioFrance.prototype.getCategoryContent = function(categoryId) {
             }]
         }
     });
-};
+    }
 
-ControllerRadioFrance.prototype.getStationContent = function(uri) {
+
+    getStationContent(uri) {
     var self = this;
     var stationId = uri.replace(/^france-radio\//, '');
     var station = self.radioStations.find(function(item) {
@@ -487,14 +516,15 @@ ControllerRadioFrance.prototype.getStationContent = function(uri) {
             }]
         }
     });
-};
+    }
+
 
 /*
  * Converts a Radio France station URI into a playable track.
  *
  * Used by Volumio playback engine.
  */
-ControllerRadioFrance.prototype.explodeUri = function(uri) {
+    explodeUri(uri) {
     var self = this;
     self.debugLog(
         'RadioFrance explodeUri uri=' + uri
@@ -533,7 +563,8 @@ ControllerRadioFrance.prototype.explodeUri = function(uri) {
             self.getStationLogo(station),
         duration: 0
     }]);
-};
+    }
+
 
 /*
  * Starts playback of a Radio France stream.
@@ -541,7 +572,7 @@ ControllerRadioFrance.prototype.explodeUri = function(uri) {
  * Clears the MPD queue, adds the stream,
  * starts playback and initializes metadata updates.
  */
-ControllerRadioFrance.prototype.clearAddPlayTrack = function(track) {
+    clearAddPlayTrack(track) {
     var self = this;
     var station;
     if (track.uri) {
@@ -650,13 +681,14 @@ ControllerRadioFrance.prototype.clearAddPlayTrack = function(track) {
         );
         return true;
     });
-};
+    }
+
 
 /*
  * Loads Radio France station definitions
  * from radio_stations.json.
  */
-ControllerRadioFrance.prototype.addRadioResource = function() {
+    addRadioResource() {
     var self = this;
     try {
         var data = fs.readJsonSync(
@@ -674,12 +706,13 @@ ControllerRadioFrance.prototype.addRadioResource = function() {
         self.radioStations.length +
         ' stations'
     );
-};
+    }
+
 
 /*
  * Loads internationalization strings.
  */
-ControllerRadioFrance.prototype.loadRadioI18nStrings = function() {
+    loadRadioI18nStrings() {
     try {
         this.i18nStrings = fs.readJsonSync(
             __dirname + '/i18n/strings_en.json'
@@ -687,21 +720,23 @@ ControllerRadioFrance.prototype.loadRadioI18nStrings = function() {
     } catch (e) {
         this.i18nStrings = {};
     }
-};
+    }
+
 
 /*
  * Returns a translated string.
  */
-ControllerRadioFrance.prototype.getRadioI18nString = function(key) {
+    getRadioI18nString(key) {
     return this.i18nStrings[key] || key;
-};
+    }
+
 
 /*
  * Starts periodic metadata updates.
  *
  * Queries Radio France metadata every few seconds.
  */
-ControllerRadioFrance.prototype.startMetadataTimer = function(station) {
+    startMetadataTimer(station) {
     var self = this;
     self.debugLog(
         'RadioFrance startMetadataTimer ' +
@@ -747,16 +782,18 @@ ControllerRadioFrance.prototype.startMetadataTimer = function(station) {
     self.logger.info(
         'RadioFrance Metadata timer started'
     );
-};
+    }
 
-ControllerRadioFrance.prototype.stopMetadataTimer = function() {
+
+    stopMetadataTimer() {
     if (this.metadataTimer) {
         clearInterval(this.metadataTimer);
         this.metadataTimer = null;
     }
-};
+    }
 
-ControllerRadioFrance.prototype.pushSongState = function(data, station) {
+
+    pushSongState(data, station) {
     var self = this;
     var state = {
         status: 'play',
@@ -784,9 +821,10 @@ ControllerRadioFrance.prototype.pushSongState = function(data, station) {
         state,
         self.serviceName
     );
-};
+    }
 
-ControllerRadioFrance.prototype.updateMetadata = function(station) {
+
+    updateMetadata(station) {
     var self = this;
     Metadata.getMetadata(
         station.metadataId,
@@ -927,9 +965,10 @@ ControllerRadioFrance.prototype.updateMetadata = function(station) {
             err.message
         );
     });
-};
+    }
 
-ControllerRadioFrance.prototype.stop = function() {
+
+    stop() {
     var self = this;
     self.stopMetadataTimer();
     if(self.mpdPlugin){
@@ -946,9 +985,10 @@ ControllerRadioFrance.prototype.stop = function() {
         });
     }
     return libQ.resolve();
-};
+    }
 
-ControllerRadioFrance.prototype.updateBitrate = function() {
+
+    updateBitrate() {
     var self = this;
     var net = require('net');
     var socket = new net.Socket();
@@ -1041,17 +1081,19 @@ ControllerRadioFrance.prototype.updateBitrate = function() {
             err.message
         );
     });
-};
+    }
+
 
 /*
  * Lowercases and strips accents, so "bearn" finds "ICI Béarn Bigorre".
  */
-ControllerRadioFrance.prototype.normalizeSearchText = function(text) {
+    normalizeSearchText(text) {
     return String(text || '')
         .normalize('NFD')
         .replace(/[̀-ͯ]/g, '')
         .toLowerCase();
-};
+    }
+
 
 /*
  * Searches the station list by title.
@@ -1061,7 +1103,7 @@ ControllerRadioFrance.prototype.normalizeSearchText = function(text) {
  * Returns one list in the same shape as the root browse list,
  * or an empty array when nothing matches.
  */
-ControllerRadioFrance.prototype.search = function(query) {
+    search(query) {
     var self = this;
     var value = query && query.value ? query.value : '';
     var words = self.normalizeSearchText(value)
@@ -1094,4 +1136,6 @@ ControllerRadioFrance.prototype.search = function(query) {
         availableListViews: ['list'],
         items: items
     });
+    }
+
 };

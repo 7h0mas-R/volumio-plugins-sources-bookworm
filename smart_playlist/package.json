@@ -1,0 +1,32 @@
+{
+  "name": "smart_playlist",
+  "version": "2.3.0",
+  "description": "Builds a playlist from your music library with rules for genres, years and how often artists and albums repeat.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/plugin.test.js"
+  },
+  "author": "WheatenSudo",
+  "license": "MIT",
+  "volumio_info": {
+    "plugin_type": "music_service",
+    "prettyName": "Smart Playlist",
+    "details": "Builds a playlist from your music library with rules for genres, years and how often artists and albums repeat.",
+    "changelog": "New Smart Playlist source in Volumio's Browse: open a new mix built with your saved rules, play it or save it, and play or open the smart playlists you saved earlier. The plugin is now a music service plugin; see the README to move over from 2.2.x.",
+    "architectures": [
+      "amd64",
+      "armhf"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "function": "smart-playlist"
+  },
+  "dependencies": {
+    "kew": "^0.7.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "volumio": ">=4.0.0"
+  }
+}

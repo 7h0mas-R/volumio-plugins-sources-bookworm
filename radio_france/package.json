@@ -1,32 +1,38 @@
 {
-	"name": "radio_france",
-	"version": "1.0.3",
-	"description": "Radio France plugin for Volumio",
-	"main": "index.js",
-	"author": "balbuze",
-	"license": "GPL-3.0",
-	"repository": "",
-	"volumio_info": {
-		"prettyName": "Radio France",
-		"icon": "fa-music",
-		"plugin_type": "music_service",
-		"os": [
-			"bookworm"
-		],
-		"architectures": [
-			"armhf",
-			"amd64"
-		],
-		"details": "Radio France for Volumio 4",
-		"changelog": "Icons and categories for radio stations"
-	},
-	"engines": {
-		"volumio": ">=4",
-		"node": ">=14.0.0"
-	},
-	"dependencies": {
-		"fs-extra": "*",
-		"kew": "*",
-		"v-conf": "*"
-	}
+  "name": "radio_france",
+  "version": "2.0.6",
+  "description": "Radio France for Volumio 4",
+  "main": "index.js",
+  "author": "balbuze",
+  "license": "GPL-3.0",
+  "repository": "",
+  "volumio_info": {
+    "plugin_type": "music_service",
+    "prettyName": "Radio France",
+    "details": "Radio France for Volumio 4",
+    "icon": "fa-music",
+    "changelog": "Icons and categories for radio stations",
+    "architectures": [
+      "armhf",
+      "amd64"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "function": "radio-france"
+  },
+  "engines": {
+    "volumio": ">=4.0.0",
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "fs-extra": "*",
+    "kew": "*"
+  },
+  "devDependencies": {
+    "v-conf": "*"
+  }
 }

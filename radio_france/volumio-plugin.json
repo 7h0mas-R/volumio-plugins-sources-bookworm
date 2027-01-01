@@ -1,0 +1,20 @@
+{
+  "id": "radio_france",
+  "version": "2.0.6",
+  "type": "music_service",
+  "function": "radio-france",
+  "title": "Radio France",
+  "description": "Radio France for Volumio 4",
+  "icon": "fa-music",
+  "engines": { "volumio": ">=4.0.0", "api": "1" },
+  "arch": ["armhf", "amd64"],
+  "permissions": ["browse-source", "playback"],
+  "network": [
+    "api.radiofrance.fr",
+    "stream.radiofrance.fr",
+    "icecast.radiofrance.fr",
+    "www.radiofrance.fr"
+  ],
+  "license": "GPL-3.0",
+  "changelog": "Icons and categories for radio stations"
+}
